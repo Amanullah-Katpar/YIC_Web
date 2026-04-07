@@ -12,10 +12,11 @@ import ExecutivePartners from "./components/ExecutivePartners";
 import SupportingPartners from "./components/SupportingPartners";
 import PlatinumSponsor from "./components/PlatinumSponsor";
 import PartnerUniversities from "./components/PartnerUniversities";
+import Footer from "./components/Footer";
 
 function App() {
   return (
-    <div className="min-h-screen bg-gray-50 text-slate-900">
+    <div className="min-h-screen bg-green-50 text-emerald-900">
       {/* Sticky navbar with dropdowns and mobile menu */}
       <Navbar />
 
@@ -35,6 +36,7 @@ function App() {
         <PlatinumSponsor />
         <PartnerUniversities />
       </main>
+      <Footer />
     </div>
   );
 }

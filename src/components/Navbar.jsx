@@ -35,6 +35,7 @@ function Navbar() {
   const [activeSection, setActiveSection] = useState("about");
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState("");
+  const [openDesktopDropdown, setOpenDesktopDropdown] = useState("");
 
   // Keep active link synced with scroll position.
   useEffect(() => {
@@ -67,42 +68,51 @@ function Navbar() {
       window.scrollTo({ top, behavior: "smooth" });
       setActiveSection(id);
       setIsMobileOpen(false);
+      setOpenDesktopDropdown("");
     }
   }
 
   function navLinkClass(id) {
     return activeSection === id
-      ? "rounded-md bg-green-100 px-3 py-2 text-sm font-semibold text-green-700"
-      : "rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-gray-100 hover:text-slate-900";
+      ? "rounded-md bg-green-200 px-3 py-2 text-sm font-semibold text-emerald-800"
+      : "rounded-md px-3 py-2 text-sm font-medium text-emerald-800 hover:bg-yellow-100 hover:text-emerald-900";
   }
 
-  function Dropdown({ title, items }) {
+  function Dropdown({ title, items, dropdownKey }) {
     return (
-      <div className="group relative">
+      <div
+        className="relative"
+        onMouseEnter={() => setOpenDesktopDropdown(dropdownKey)}
+        onMouseLeave={() => setOpenDesktopDropdown("")}
+      >
         <button
           type="button"
-          className="rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-gray-100 hover:text-slate-900"
+          className="rounded-md px-3 py-2 text-sm font-medium text-emerald-800 hover:bg-yellow-100 hover:text-emerald-900"
         >
           {title}
         </button>
-        <div className="invisible absolute left-0 top-full z-20 mt-2 w-56 rounded-lg border border-gray-200 bg-white p-2 opacity-0 shadow-md transition group-hover:visible group-hover:opacity-100">
-          {items.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={navLinkClass(item.id) + " block"}
-              onClick={(event) => scrollToSection(event, item.id)}
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
+        {openDesktopDropdown === dropdownKey && (
+          <div className="absolute left-0 top-full z-20 w-56 pt-2">
+            <div className="rounded-lg border border-green-200 bg-white p-2 shadow-md">
+              {items.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={navLinkClass(item.id) + " block"}
+                  onClick={(event) => scrollToSection(event, item.id)}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     );
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-green-200 bg-white/95 backdrop-blur">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 md:px-8">
         <a href="#about" onClick={(event) => scrollToSection(event, "about")} className="text-lg font-bold text-green-600">
           YIC
@@ -120,25 +130,25 @@ function Navbar() {
             </a>
           ))}
 
-          <Dropdown title="Programs" items={programsLinks} />
-          <Dropdown title="Team" items={teamLinks} />
-          <Dropdown title="Partners" items={partnerLinks} />
+          <Dropdown title="Programs" items={programsLinks} dropdownKey="programs" />
+          <Dropdown title="Team" items={teamLinks} dropdownKey="team" />
+          <Dropdown title="Partners" items={partnerLinks} dropdownKey="partners" />
         </div>
 
         <button
           type="button"
-          className="rounded-md border border-gray-300 p-2 text-slate-700 lg:hidden"
+          className="rounded-md border border-green-300 p-2 text-emerald-800 lg:hidden"
           onClick={() => setIsMobileOpen((prevState) => !prevState)}
           aria-label="Toggle navigation menu"
         >
-          <span className="block h-0.5 w-5 bg-slate-700" />
-          <span className="mt-1 block h-0.5 w-5 bg-slate-700" />
-          <span className="mt-1 block h-0.5 w-5 bg-slate-700" />
+          <span className="block h-0.5 w-5 bg-emerald-800" />
+          <span className="mt-1 block h-0.5 w-5 bg-emerald-800" />
+          <span className="mt-1 block h-0.5 w-5 bg-emerald-800" />
         </button>
       </nav>
 
       {isMobileOpen && (
-        <div className="border-t border-gray-200 bg-white px-6 py-4 lg:hidden">
+        <div className="border-t border-green-200 bg-white px-6 py-4 lg:hidden">
           {[...links].map((item) => (
             <a
               key={item.id}
@@ -158,7 +168,7 @@ function Navbar() {
             <div key={group.key} className="mt-2">
               <button
                 type="button"
-                className="w-full rounded-md px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-gray-100"
+                className="w-full rounded-md px-3 py-2 text-left text-sm font-semibold text-emerald-800 hover:bg-yellow-100"
                 onClick={() =>
                   setOpenMobileGroup((prevValue) => (prevValue === group.key ? "" : group.key))
                 }

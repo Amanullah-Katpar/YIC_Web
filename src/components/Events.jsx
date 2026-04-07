@@ -1,10 +1,10 @@
 function Events() {
   return (
-    <section id="events" className="bg-white px-6 py-20 md:px-8">
+    <section id="events" className="bg-yellow-50 px-6 py-20 md:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-xl border border-gray-200 bg-gray-50 p-8">
-          <h2 className="text-3xl font-bold text-slate-900">Events</h2>
-          <p className="mt-4 text-slate-600">
+        <div className="rounded-xl border border-green-200 bg-white p-8">
+          <h2 className="text-3xl font-bold text-emerald-900">Events</h2>
+          <p className="mt-4 text-emerald-700">
             This section includes placeholder information for upcoming and past YIC events.
           </p>
           <button

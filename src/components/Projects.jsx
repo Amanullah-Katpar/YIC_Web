@@ -2,9 +2,9 @@ function Projects() {
   return (
     <section id="projects" className="px-6 py-20 md:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
-          <h2 className="text-3xl font-bold text-slate-900">Projects</h2>
-          <p className="mt-4 text-slate-600">This section showcases placeholder details about YIC projects.</p>
+        <div className="rounded-xl border border-green-200 bg-white p-8 shadow-sm">
+          <h2 className="text-3xl font-bold text-emerald-900">Projects</h2>
+          <p className="mt-4 text-emerald-700">This section showcases placeholder details about YIC projects.</p>
         </div>
       </div>
     </section>
