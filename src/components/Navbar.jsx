@@ -169,6 +169,7 @@ function Navbar() {
           : "bg-transparent")
       }
     >
+      {/* <div className="animated-grid absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:40px_40px]" /> */}
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-8">
         <a
           href="#about"
@@ -190,7 +191,7 @@ function Navbar() {
 
         <button
           type="button"
-          className="hidden rounded-lg bg-green-500 px-5 py-2.5 font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-green-600 hover:shadow-lg lg:block"
+          className="hidden rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-emerald-800 hover:shadow-lg lg:block"
         >
           Join Us
         </button>

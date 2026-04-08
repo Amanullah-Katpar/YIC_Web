@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import IBA from "../Assets/Universities/IBA.jpeg";
 import IbaCed from "../Assets/Universities/IbaCed.jpeg";
 import SirSyedUni from "../Assets/Universities/SirSyedUni.jpeg";
@@ -9,10 +10,49 @@ import BaqaiMedical from "../Assets/Universities/baqaiMedical.jpeg";
 function LogoMarquee({ logos }) {
   // Duplicate logos once for seamless infinite loop.
   const loopLogos = [...logos, ...logos];
+  const trackRef = useRef(null);
+  const animationFrameRef = useRef(null);
+  const offsetRef = useRef(0);
+  const speedRef = useRef(0.7); // default scroll speed
+  const targetSpeedRef = useRef(0.7);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    targetSpeedRef.current = isHovered ? 0.35 : 0.7; // slow down smoothly on hover
+  }, [isHovered]);
+
+  useEffect(() => {
+    function animate() {
+      const track = trackRef.current;
+      if (!track) {
+        animationFrameRef.current = requestAnimationFrame(animate);
+        return;
+      }
+
+      // Smoothly move current speed toward target speed (no restart/jump).
+      speedRef.current += (targetSpeedRef.current - speedRef.current) * 0.08;
+      offsetRef.current -= speedRef.current;
+
+      const singleSetWidth = track.scrollWidth / 2;
+      if (Math.abs(offsetRef.current) >= singleSetWidth) {
+        offsetRef.current += singleSetWidth;
+      }
+
+      track.style.transform = `translateX(${offsetRef.current}px)`;
+      animationFrameRef.current = requestAnimationFrame(animate);
+    }
+
+    animationFrameRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(animationFrameRef.current);
+  }, []);
 
   return (
-    <div className="marquee-container overflow-hidden rounded-2xl border border-green-200 bg-white/80 px-4 py-6">
-      <div className="marquee-track flex w-max items-center gap-10">
+    <div
+      className="overflow-hidden rounded-2xl border border-green-200 bg-white/80 px-4 py-6"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <div ref={trackRef} className="flex w-max items-center gap-10 will-change-transform">
         {loopLogos.map((logo, index) => (
           <div
             key={`${logo.name}-${index}`}
@@ -42,7 +82,7 @@ function PartnerUniversities() {
   ];
 
   return (
-    <section id="partner-universities" className="bg-green-50 px-6 py-20 md:px-8">
+    <section id="partner-universities" className="bg-white px-6 py-20 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center gap-4">
           <h2 className="scroll-animate text-4xl font-extrabold text-emerald-900">Partner Universities</h2>
@@ -56,30 +96,6 @@ function PartnerUniversities() {
           <LogoMarquee logos={universityLogos} />
         </div>
       </div>
-
-      <style>
-        {`
-          @keyframes partnerMarqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-
-          .marquee-track {
-            animation: partnerMarqueeScroll 28s linear infinite;
-          }
-
-          /* Interaction: slow marquee when user hovers */
-          .marquee-container:hover .marquee-track {
-            animation-duration: 45s;
-          }
-
-          @media (max-width: 768px) {
-            .marquee-track {
-              animation-duration: 22s;
-            }
-          }
-        `}
-      </style>
     </section>
   );
 }
