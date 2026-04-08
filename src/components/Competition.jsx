@@ -65,12 +65,18 @@ function Competition() {
                 ))}
               </ul>
 
-              <button
+              {/* <button
                 type="button"
                 className="scroll-animate mt-6 rounded-lg bg-green-500 px-4 py-2 font-semibold text-white transition-all duration-300 ease-in-out hover:scale-105 hover:bg-green-600 hover:shadow-md"
               >
                 Learn More
-              </button>
+              </button> */}
+              <button
+            type="button"
+            className="animate-fadeUp delay-400 mt-8 rounded-lg bg-emerald-700 px-7 py-3 font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-emerald-800 hover:shadow-[0_10px_30px_rgba(6,95,70,0.45)]"
+          >
+             Learn More
+          </button>
             </article>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+
 const links = [
   { id: "about", label: "About" },
   { id: "events", label: "Events" },
@@ -88,7 +89,7 @@ function Navbar() {
       <a
         href={`#${id}`}
         className={
-          "group relative px-2 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105 hover:text-green-600 " +
+          "group relative px-2 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105 hover:text-emerald-800 " +
           navLinkClass(id) +
           " " +
           extraClass
@@ -98,7 +99,7 @@ function Navbar() {
         {label}
         <span
           className={
-            "absolute bottom-0 left-0 h-[2px] w-full origin-left bg-green-500 transition-transform duration-300 " +
+            "absolute bottom-0 left-0 h-[2px] w-full origin-left bg-emerald-800 transition-transform duration-300 " +
             (activeSection === id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")
           }
         />
@@ -119,14 +120,14 @@ function Navbar() {
         <button
           type="button"
           className={
-            "relative px-2 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105 hover:text-green-600 " +
+            "relative px-2 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105 hover:text-emerald-800 " +
             (isActive ? "text-green-600" : "text-emerald-800")
           }
         >
           {title}
           <span
             className={
-              "absolute bottom-0 left-0 h-[2px] w-full origin-left bg-green-500 transition-transform duration-300 " +
+              "absolute bottom-0 left-0 h-[2px] w-full origin-left bg-emerald-800 transition-transform duration-300 " +
               (isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")
             }
           />
@@ -189,13 +190,16 @@ function Navbar() {
           <Dropdown title="Partners" items={partnerLinks} dropdownKey="partners" />
         </div>
 
-        <button
+        {/* <button
           type="button"
-          className="hidden rounded-lg bg-emerald-700 px-5 py-2.5 font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-emerald-800 hover:shadow-lg lg:block"
+          className="hidden rounded-lg  px-5 py-2.5 font-semibold bg-emerald-700 text-white transition-all duration-300 hover:scale-105 hover:bg-emerald-800  hover:shadow-lg lg:block"
         >
           Join Us
+        </button> */}
+        <button class="btn-23">
+          <span class="text">Join Us</span>
+          <span aria-hidden="" class="marquee">Join Us</span>
         </button>
-
         <button
           type="button"
           className="rounded-md border border-green-300 p-2 text-emerald-800 lg:hidden"

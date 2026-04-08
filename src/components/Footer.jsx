@@ -24,7 +24,7 @@ function Footer() {
           <div className="md:justify-self-end">
             <h4 className="text-sm font-semibold uppercase tracking-wider text-green-200">Follow Us</h4>
             <div className="mt-3 flex items-center gap-4">
-              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="YIC on LinkedIn" className="rounded-full border border-green-500/60 p-2.5 text-green-100 transition-all duration-300 hover:scale-110 hover:border-white hover:text-white">
+              <a href="https://www.linkedin.com/showcase/youth-innovation-challenge/posts/?feedView=all" target="_blank" rel="noreferrer" aria-label="YIC on LinkedIn" className="rounded-full border border-green-500/60 p-2.5 text-green-100 transition-all duration-300 hover:scale-110 hover:border-white hover:text-white">
                 <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A2.06 2.06 0 1 0 5.3 7.12 2.06 2.06 0 0 0 5.25 3ZM20.44 13.54c0-3.47-1.85-5.08-4.32-5.08-1.99 0-2.88 1.09-3.37 1.86V8.5H9.37V20h3.38v-5.69c0-1.5.29-2.95 2.14-2.95 1.82 0 1.85 1.7 1.85 3.05V20h3.38v-6.46Z" /></svg>
               </a>
               <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="YIC on Facebook" className="rounded-full border border-green-500/60 p-2.5 text-green-100 transition-all duration-300 hover:scale-110 hover:border-white hover:text-white">

@@ -54,12 +54,18 @@ function Projects() {
                 <h3 className="scroll-animate text-2xl font-bold text-emerald-900">{project.title}</h3>
                 <p className="scroll-animate mt-3 line-clamp-2 text-base text-emerald-700">{project.description}</p>
 
-                <button
+                {/* <button
                   type="button"
                   className="scroll-animate mt-6 rounded-lg bg-green-500 px-4 py-2.5 font-semibold text-white transition-all duration-300 ease-in-out hover:scale-105 hover:bg-green-600"
                 >
                   View Details
-                </button>
+                </button> */}
+                <button
+            type="button"
+            className="animate-fadeUp delay-400 mt-8 rounded-lg bg-emerald-700 px-7 py-3 font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-emerald-800 hover:shadow-[0_10px_30px_rgba(6,95,70,0.45)]"
+          >
+             View Details
+          </button>
               </div>
             </article>
           ))}

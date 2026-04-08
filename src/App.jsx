@@ -11,6 +11,7 @@ const OperationalTeam = lazy(() => import("./components/OperationalTeam"));
 const Developers = lazy(() => import("./components/Developers"));
 const ExecutivePartners = lazy(() => import("./components/ExecutivePartners"));
 const SupportingPartners = lazy(() => import("./components/SupportingPartners"));
+const TechnicalPartners = lazy(() => import("./components/TechnicalPartners"));
 const PlatinumSponsor = lazy(() => import("./components/PlatinumSponsor"));
 const PartnerUniversities = lazy(() => import("./components/PartnerUniversities"));
 const Footer = lazy(() => import("./components/Footer"));
@@ -83,6 +84,7 @@ function App() {
           <Developers />
           <ExecutivePartners />
           <SupportingPartners />
+          <TechnicalPartners />
           <PlatinumSponsor />
           <PartnerUniversities />
         </Suspense>

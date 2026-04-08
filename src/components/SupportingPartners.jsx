@@ -1,7 +1,6 @@
 import PMNYC from "../Assets/TechnicalPartners/pmnyc.jpeg";
 import PMYDC from "../Assets/TechnicalPartners/pmydc.jpeg";
 import PMYP from "../Assets/TechnicalPartners/Pmyp.jpeg";
-import PrimeMinister from "../Assets/TechnicalPartners/PrimeMinister.jpeg";
 
 function SupportingPartners() {
   // Placeholder partner names and roles for now.
@@ -9,7 +8,6 @@ function SupportingPartners() {
     { name: "PM Youth Initiative", designation: "National Collaboration Partner", image: PMYP },
     { name: "PMNYC", designation: "Youth Engagement Partner", image: PMNYC },
     { name: "PMYDC", designation: "Program Outreach Partner", image: PMYDC },
-    { name: "Prime Minister Program", designation: "Strategic Support Partner", image: PrimeMinister },
   ];
 
   return (
@@ -24,7 +22,7 @@ function SupportingPartners() {
         </p>
 
         {/* Clean responsive grid, inspired by Notion's minimalist card style */}
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {partners.map((partner) => (
             <article
               key={partner.name}
