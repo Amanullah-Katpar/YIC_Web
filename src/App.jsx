@@ -1,24 +1,31 @@
-import { useEffect } from "react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
+import { lazy, Suspense, useEffect } from "react";
+const Navbar = lazy(() => import("./components/Navbar"));
+const Hero = lazy(() => import("./components/Hero"));
 // import About from "./components/About";
-import Events from "./components/Events";
-import Projects from "./components/Projects";
-import Competition from "./components/Competition";
-import Categories from "./components/Categories";
-import CoreTeam from "./components/CoreTeam";
-import OperationalTeam from "./components/OperationalTeam";
-import Developers from "./components/Developers";
-import ExecutivePartners from "./components/ExecutivePartners";
-import SupportingPartners from "./components/SupportingPartners";
-import PlatinumSponsor from "./components/PlatinumSponsor";
-import PartnerUniversities from "./components/PartnerUniversities";
-import Footer from "./components/Footer";
+const Events = lazy(() => import("./components/Events"));
+const Projects = lazy(() => import("./components/Projects"));
+const Competition = lazy(() => import("./components/Competition"));
+const Categories = lazy(() => import("./components/Categories"));
+const CoreTeam = lazy(() => import("./components/CoreTeam"));
+const OperationalTeam = lazy(() => import("./components/OperationalTeam"));
+const Developers = lazy(() => import("./components/Developers"));
+const ExecutivePartners = lazy(() => import("./components/ExecutivePartners"));
+const SupportingPartners = lazy(() => import("./components/SupportingPartners"));
+const PlatinumSponsor = lazy(() => import("./components/PlatinumSponsor"));
+const PartnerUniversities = lazy(() => import("./components/PartnerUniversities"));
+const Footer = lazy(() => import("./components/Footer"));
+
+function PageLoader() {
+  return (
+    <div className="flex min-h-[120px] items-center justify-center text-emerald-700">
+      Loading...
+    </div>
+  );
+}
 
 function App() {
   useEffect(() => {
     // Add "section-visible" when each section enters viewport.
-    const sections = document.querySelectorAll("section[id]");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -30,32 +37,59 @@ function App() {
       { threshold: 0.2 }
     );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    // Helper: observe newly mounted lazy sections once.
+    function observeSections() {
+      const sections = document.querySelectorAll("section[id]");
+      sections.forEach((section) => {
+        if (!section.dataset.observed) {
+          observer.observe(section);
+          section.dataset.observed = "true";
+        }
+      });
+    }
+
+    observeSections();
+
+    // Lazy components mount later, so watch DOM updates too.
+    const domWatcher = new MutationObserver(() => {
+      observeSections();
+    });
+    domWatcher.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      domWatcher.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return (
-    <div className="min-h-screen bg-green-50 text-emerald-900">
+    <div className="min-h-screen bg-white text-emerald-900">
       {/* Sticky navbar with dropdowns and mobile menu */}
-      <Navbar />
+      <Suspense fallback={<PageLoader />}>
+        <Navbar />
+      </Suspense>
 
       {/* Main page content in required order */}
       <main>
-        <Hero />
-        {/* <About /> */}
-        <Events />
-        <Projects />
-        <Competition />
-        <Categories />
-        <CoreTeam />
-        <OperationalTeam />
-        <Developers />
-        <ExecutivePartners />
-        <SupportingPartners />
-        <PlatinumSponsor />
-        <PartnerUniversities />
+        <Suspense fallback={<PageLoader />}>
+          <Hero />
+          {/* <About /> */}
+          <Events />
+          <Projects />
+          <Competition />
+          <Categories />
+          <CoreTeam />
+          <OperationalTeam />
+          <Developers />
+          <ExecutivePartners />
+          <SupportingPartners />
+          <PlatinumSponsor />
+          <PartnerUniversities />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={<PageLoader />}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }

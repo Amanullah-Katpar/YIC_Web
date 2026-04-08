@@ -22,7 +22,7 @@ function Events() {
   ];
 
   return (
-    <section id="events" className="bg-green-50 px-6 py-20 md:px-8">
+    <section id="events" className="bg-white px-6 py-20 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center gap-4">
           <h2 className="scroll-animate text-4xl font-extrabold text-emerald-900">Past Events</h2>

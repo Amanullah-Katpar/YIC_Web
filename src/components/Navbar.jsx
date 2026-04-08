@@ -78,6 +78,10 @@ function Navbar() {
     return activeSection === id ? "text-green-600" : "text-emerald-800";
   }
 
+  function isGroupActive(items) {
+    return items.some((item) => item.id === activeSection);
+  }
+
   // Reusable link with underline animation + hover scale.
   function AnimatedLink({ id, label, extraClass = "" }) {
     return (
@@ -104,6 +108,7 @@ function Navbar() {
 
   function Dropdown({ title, items, dropdownKey }) {
     const isOpen = openDesktopDropdown === dropdownKey;
+    const isActive = isGroupActive(items);
 
     return (
       <div
@@ -113,10 +118,18 @@ function Navbar() {
       >
         <button
           type="button"
-          className="relative px-2 py-2 text-sm font-semibold text-emerald-800 transition-all duration-300 hover:scale-105 hover:text-green-600"
+          className={
+            "relative px-2 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105 hover:text-green-600 " +
+            (isActive ? "text-green-600" : "text-emerald-800")
+          }
         >
           {title}
-          <span className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-green-500 transition-transform duration-300 group-hover:scale-x-100" />
+          <span
+            className={
+              "absolute bottom-0 left-0 h-[2px] w-full origin-left bg-green-500 transition-transform duration-300 " +
+              (isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")
+            }
+          />
         </button>
 
         {/* Smooth fade + slide dropdown animation */}
@@ -219,7 +232,10 @@ function Navbar() {
             <div key={group.key} className="mt-2">
               <button
                 type="button"
-                className="w-full rounded-md px-3 py-2 text-left text-sm font-semibold text-emerald-800 hover:bg-green-100"
+                className={
+                  "w-full rounded-md px-3 py-2 text-left text-sm font-semibold hover:bg-green-100 " +
+                  (isGroupActive(group.items) ? "text-green-700" : "text-emerald-800")
+                }
                 onClick={() =>
                   setOpenMobileGroup((prevValue) => (prevValue === group.key ? "" : group.key))
                 }
