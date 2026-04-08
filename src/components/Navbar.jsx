@@ -36,11 +36,13 @@ function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState("");
   const [openDesktopDropdown, setOpenDesktopDropdown] = useState("");
+  const [isScrolled, setIsScrolled] = useState(false);
 
   // Keep active link synced with scroll position.
   useEffect(() => {
     function onScroll() {
       const scrollPosition = window.scrollY + 140;
+      setIsScrolled(window.scrollY > 20);
 
       for (let index = allSectionIds.length - 1; index >= 0; index -= 1) {
         const sectionId = allSectionIds[index];
@@ -73,67 +75,112 @@ function Navbar() {
   }
 
   function navLinkClass(id) {
-    return activeSection === id
-      ? "rounded-md bg-green-200 px-3 py-2 text-sm font-semibold text-emerald-800"
-      : "rounded-md px-3 py-2 text-sm font-medium text-emerald-800 hover:bg-yellow-100 hover:text-emerald-900";
+    return activeSection === id ? "text-green-600" : "text-emerald-800";
+  }
+
+  // Reusable link with underline animation + hover scale.
+  function AnimatedLink({ id, label, extraClass = "" }) {
+    return (
+      <a
+        href={`#${id}`}
+        className={
+          "group relative px-2 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105 hover:text-green-600 " +
+          navLinkClass(id) +
+          " " +
+          extraClass
+        }
+        onClick={(event) => scrollToSection(event, id)}
+      >
+        {label}
+        <span
+          className={
+            "absolute bottom-0 left-0 h-[2px] w-full origin-left bg-green-500 transition-transform duration-300 " +
+            (activeSection === id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")
+          }
+        />
+      </a>
+    );
   }
 
   function Dropdown({ title, items, dropdownKey }) {
+    const isOpen = openDesktopDropdown === dropdownKey;
+
     return (
       <div
-        className="relative"
+        className="group relative"
         onMouseEnter={() => setOpenDesktopDropdown(dropdownKey)}
         onMouseLeave={() => setOpenDesktopDropdown("")}
       >
         <button
           type="button"
-          className="rounded-md px-3 py-2 text-sm font-medium text-emerald-800 hover:bg-yellow-100 hover:text-emerald-900"
+          className="relative px-2 py-2 text-sm font-semibold text-emerald-800 transition-all duration-300 hover:scale-105 hover:text-green-600"
         >
           {title}
+          <span className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-green-500 transition-transform duration-300 group-hover:scale-x-100" />
         </button>
-        {openDesktopDropdown === dropdownKey && (
-          <div className="absolute left-0 top-full z-20 w-56 pt-2">
-            <div className="rounded-lg border border-green-200 bg-white p-2 shadow-md">
-              {items.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className={navLinkClass(item.id) + " block"}
-                  onClick={(event) => scrollToSection(event, item.id)}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
+
+        {/* Smooth fade + slide dropdown animation */}
+        <div
+          className={
+            "absolute left-0 top-full z-20 w-72 pt-3 transition-all duration-300 " +
+            (isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0")
+          }
+        >
+          <div className="rounded-xl border border-green-200 bg-white/90 p-3 shadow-xl backdrop-blur-md">
+            {items.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={
+                  (activeSection === item.id
+                    ? "block rounded-lg bg-green-100 px-4 py-3 text-base font-semibold text-green-700"
+                    : "block rounded-lg px-4 py-3 text-base font-medium text-emerald-800 transition-all duration-300 hover:bg-green-50 hover:text-green-700")
+                }
+                onClick={(event) => scrollToSection(event, item.id)}
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
-        )}
+        </div>
       </div>
     );
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-green-200 bg-white/95 backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3 md:px-8">
-        <a href="#about" onClick={(event) => scrollToSection(event, "about")} className="text-lg font-bold text-green-600">
+    <header
+      className={
+        "sticky top-0 z-30 transition-all duration-300 " +
+        (isScrolled
+          ? "border-b border-green-200 bg-white/90 shadow-md backdrop-blur-md"
+          : "bg-transparent")
+      }
+    >
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-8">
+        <a
+          href="#about"
+          onClick={(event) => scrollToSection(event, "about")}
+          className="text-3xl font-extrabold leading-none text-green-600"
+        >
           YIC
         </a>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           {links.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={navLinkClass(item.id)}
-              onClick={(event) => scrollToSection(event, item.id)}
-            >
-              {item.label}
-            </a>
+            <AnimatedLink key={item.id} id={item.id} label={item.label} />
           ))}
 
           <Dropdown title="Programs" items={programsLinks} dropdownKey="programs" />
           <Dropdown title="Team" items={teamLinks} dropdownKey="team" />
           <Dropdown title="Partners" items={partnerLinks} dropdownKey="partners" />
         </div>
+
+        <button
+          type="button"
+          className="hidden rounded-lg bg-green-500 px-5 py-2.5 font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-green-600 hover:shadow-lg lg:block"
+        >
+          Join Us
+        </button>
 
         <button
           type="button"
@@ -153,7 +200,11 @@ function Navbar() {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={navLinkClass(item.id) + " mb-1 block"}
+              className={
+                (activeSection === item.id
+                  ? "mb-1 block rounded-md bg-green-200 px-3 py-2 text-sm font-semibold text-emerald-900"
+                  : "mb-1 block rounded-md px-3 py-2 text-sm font-medium text-emerald-800 hover:bg-green-100")
+              }
               onClick={(event) => scrollToSection(event, item.id)}
             >
               {item.label}
@@ -168,7 +219,7 @@ function Navbar() {
             <div key={group.key} className="mt-2">
               <button
                 type="button"
-                className="w-full rounded-md px-3 py-2 text-left text-sm font-semibold text-emerald-800 hover:bg-yellow-100"
+                className="w-full rounded-md px-3 py-2 text-left text-sm font-semibold text-emerald-800 hover:bg-green-100"
                 onClick={() =>
                   setOpenMobileGroup((prevValue) => (prevValue === group.key ? "" : group.key))
                 }
@@ -182,7 +233,11 @@ function Navbar() {
                     <a
                       key={item.id}
                       href={`#${item.id}`}
-                      className={navLinkClass(item.id) + " mb-1 block"}
+                      className={
+                        (activeSection === item.id
+                          ? "mb-1 block rounded-md bg-green-200 px-3 py-2 text-sm font-semibold text-emerald-900"
+                          : "mb-1 block rounded-md px-3 py-2 text-sm font-medium text-emerald-800 hover:bg-green-100")
+                      }
                       onClick={(event) => scrollToSection(event, item.id)}
                     >
                       {item.label}

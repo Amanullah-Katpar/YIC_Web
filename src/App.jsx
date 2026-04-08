@@ -1,6 +1,7 @@
+import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
+// import About from "./components/About";
 import Events from "./components/Events";
 import Projects from "./components/Projects";
 import Competition from "./components/Competition";
@@ -15,6 +16,24 @@ import PartnerUniversities from "./components/PartnerUniversities";
 import Footer from "./components/Footer";
 
 function App() {
+  useEffect(() => {
+    // Add "section-visible" when each section enters viewport.
+    const sections = document.querySelectorAll("section[id]");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("section-visible");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="min-h-screen bg-green-50 text-emerald-900">
       {/* Sticky navbar with dropdowns and mobile menu */}
@@ -23,7 +42,7 @@ function App() {
       {/* Main page content in required order */}
       <main>
         <Hero />
-        <About />
+        {/* <About /> */}
         <Events />
         <Projects />
         <Competition />
