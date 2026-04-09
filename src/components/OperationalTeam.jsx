@@ -28,7 +28,7 @@ function OperationalTeam() {
         </p>
 
         {/* Apple-style minimalist member grid with circular portraits */}
-        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
           {members.map((member) => (
             <article key={member.name} className="group text-center">
               <div className="mx-auto relative h-40 w-40">

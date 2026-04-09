@@ -1,5 +1,6 @@
-import YasirFyp from "../Assets/Developers/YasirFyp.jpeg";
+// import YasirFyp from "../Assets/Developers/YasirFyp.jpeg";
 import YasirFypp from "../Assets/Developers/YasirFypp.png";
+import SamraBackend from "../Assets/Developers/samrabackend.jpeg";
 
 function DeveloperCard({ developer }) {
   return (
@@ -25,12 +26,12 @@ function Developers() {
       bio: "Leads the frontend team, designing responsive and intuitive interfaces with a focus on accessibility and performance",
       image: YasirFypp,
     },
-    // {
-    //   name: "Developer 02",
-    //   role: "UI Engineer",
-    //   bio: "Improves design consistency, animations, and component quality across the website.",
-    //   image: YasirFyp,
-    // },
+    {
+      name: "Samra",
+      role: "Backend Developer",
+      bio: "Builds and maintains backend services, APIs, and system integrations for reliable product delivery.",
+      image: SamraBackend,
+    },
   ];
 
   return (

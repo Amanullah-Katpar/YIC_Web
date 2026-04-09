@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import HeroPastEventImage from "../Assets/PastEventsHighlights/Pastevents13.jpeg";
 function Hero() {
   const fullText =
     "A platform where young innovators collaborate, build bold ideas, and solve real-world challenges.";
@@ -18,8 +19,7 @@ function Hero() {
     return () => clearInterval(timer);
   }, []);
 
-  const heroImage =
-    "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80";
+  const heroImage = HeroPastEventImage;
 
   return (
     <section

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import YICLogo from "../Assets/YIC_logo.png";
 
 
 const links = [
@@ -166,18 +167,18 @@ function Navbar() {
       className={
         "sticky top-0 z-30 transition-all duration-300 " +
         (isScrolled
-          ? "border-b border-green-200 bg-white/90 shadow-md backdrop-blur-md"
+          ? "bg-white/60 shadow-md backdrop-blur-md"
           : "bg-transparent")
       }
     >
       {/* <div className="animated-grid absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:40px_40px]" /> */}
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-8">
+      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-8">
         <a
           href="#about"
           onClick={(event) => scrollToSection(event, "about")}
-          className="text-3xl font-extrabold leading-none text-green-600"
+          className="flex items-center"
         >
-          YIC
+          <img src={YICLogo} alt="YIC logo" className="h-[120px] w-auto object-contain" />
         </a>
 
         <div className="hidden items-center gap-4 lg:flex">
@@ -270,6 +271,9 @@ function Navbar() {
           ))}
         </div>
       )}
+
+      {/* Smooth fade into hero section */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-b from-transparent to-white/70" />
     </header>
   );
 }

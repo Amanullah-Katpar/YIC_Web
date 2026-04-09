@@ -13,7 +13,7 @@ function TechnicalPartners() {
     <section id="technical-partners" className="bg-white px-6 py-20 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center gap-4">
-          <h2 className="scroll-animate text-4xl font-extrabold text-emerald-900">Technical partner of YIC</h2>
+          <h2 className="scroll-animate text-4xl font-extrabold text-emerald-900">Technology partner of YIC</h2>
           <div className="hidden h-[2px] flex-1 bg-green-700 md:block" />
         </div>
         <p className="scroll-animate mt-3 max-w-2xl text-lg text-emerald-700">
