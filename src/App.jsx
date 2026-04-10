@@ -18,8 +18,16 @@ const Footer = lazy(() => import("./components/Footer"));
 
 function PageLoader() {
   return (
-    <div className="flex min-h-[120px] items-center justify-center text-emerald-700">
-      Loading...
+    // <div className="flex min-h-[120px] items-center justify-center text-emerald-700">
+    //   Loading...
+    // </div>
+    <div className="flex flex-col items-center justify-center min-h-screen bg-white">
+      {/* Spinner */}
+      <div className="w-10 h-10 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin"></div>
+      {/* Text */}
+      <p className="mt-4 text-emerald-700 font-medium tracking-wide animate-pulse">
+        Loading YIC...
+      </p>
     </div>
   );
 }
