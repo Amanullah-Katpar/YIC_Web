@@ -1,6 +1,7 @@
 // import YasirFyp from "../Assets/Developers/YasirFyp.jpeg";
 import YasirFypp from "../Assets/Developers/YasirFypp.png";
 import SamraBackend from "../Assets/Developers/samrabackend.jpeg";
+import HarrisFrontend from "../Assets/Developers/Harrisfrontend.jpeg";
 
 function DeveloperCard({ developer }) {
   return (
@@ -31,6 +32,12 @@ function Developers() {
       role: "Backend Developer",
       bio: "Builds and maintains backend services, APIs, and system integrations for reliable product delivery.",
       image: SamraBackend,
+    },
+    {
+      name: "Harris",
+      role: "Frontend Developer",
+      bio: "Creates modern UI components and improves user experience with clean, responsive frontend implementation.",
+      image: HarrisFrontend,
     },
   ];
 
