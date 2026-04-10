@@ -1,11 +1,19 @@
+import YICLogo from "../Assets/YIC_logo.png";
+
 function Footer() {
   return (
     <footer id="footer-contact" className="border-t border-green-700 bg-emerald-900">
       <div className="mx-auto max-w-7xl px-6 py-10 md:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          <div>
-            <h3 className="text-3xl font-extrabold text-white">YIC</h3>
-            <p className="mt-2 text-sm text-green-100 md:text-base">
+          <div className="max-w-2xl">
+            <div className="h-[96px] w-full overflow-hidden">
+              <img
+                src={YICLogo}
+                alt="YIC logo"
+                className="block h-[150px] w-auto -translate-y-5 object-contain object-left object-top"
+              />
+            </div>
+            <p className="mt-1 text-sm text-green-100 md:text-base">
               Empowering youth to innovate, collaborate, and lead impactful change.
             </p>
           </div>
