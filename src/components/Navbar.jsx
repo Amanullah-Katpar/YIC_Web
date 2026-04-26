@@ -3,38 +3,27 @@ import YICLogo from "../Assets/YIC_logo.png";
 
 
 const links = [
-  { id: "about", label: "About" },
+  { id: "about-us", label: "About" },
+  { id: "youth-fellowship", label: "Fellowship" },
+  { id: "core-team", label: "Leaders" },
   { id: "events", label: "Events" },
-  { id: "projects", label: "Projects" },
-];
-
-const programsLinks = [
-  { id: "competition", label: "Competition" },
-  { id: "categories", label: "Categories" },
-];
-
-const teamLinks = [
-  { id: "core-team", label: "Core Team" },
-  { id: "operational-team", label: "Operational Team" },
-  { id: "developers", label: "Developers" },
+  { id: "success-stories", label: "Stories" },
 ];
 
 const partnerLinks = [
   { id: "executive-partners", label: "Executive Partners" },
-  { id: "supporting-partners", label: "Supporting Partners" },
-  { id: "platinum-sponsor", label: "Platinum Sponsor" },
   { id: "partner-universities", label: "Partner Universities" },
+  { id: "supporting-partners", label: "Under the Patronage" },
+  { id: "platinum-sponsor", label: "Platinum Sponsor" },
 ];
 
 const allSectionIds = [
   ...links.map((item) => item.id),
-  ...programsLinks.map((item) => item.id),
-  ...teamLinks.map((item) => item.id),
   ...partnerLinks.map((item) => item.id),
 ];
 
 function Navbar() {
-  const [activeSection, setActiveSection] = useState("about");
+  const [activeSection, setActiveSection] = useState("about-us");
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState("");
   const [openDesktopDropdown, setOpenDesktopDropdown] = useState("");
@@ -165,17 +154,17 @@ function Navbar() {
   return (
     <header
       className={
-        "sticky top-0 z-30 transition-all duration-300 " +
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300 " +
         (isScrolled
-          ? "bg-white/60 shadow-md backdrop-blur-md"
-          : "bg-transparent")
+          ? "bg-white/70 shadow-md backdrop-blur-md"
+          : "bg-white shadow-sm")
       }
     >
       {/* <div className="animated-grid absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:40px_40px]" /> */}
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-8">
         <a
-          href="#about"
-          onClick={(event) => scrollToSection(event, "about")}
+          href="#home"
+          onClick={(event) => scrollToSection(event, "home")}
           className="flex items-center"
         >
           <img src={YICLogo} alt="YIC logo" className="h-[120px] w-auto object-contain" />
@@ -186,8 +175,6 @@ function Navbar() {
             <AnimatedLink key={item.id} id={item.id} label={item.label} />
           ))}
 
-          <Dropdown title="Programs" items={programsLinks} dropdownKey="programs" />
-          <Dropdown title="Team" items={teamLinks} dropdownKey="team" />
           <Dropdown title="Partners" items={partnerLinks} dropdownKey="partners" />
         </div>
 
@@ -230,11 +217,7 @@ function Navbar() {
             </a>
           ))}
 
-          {[
-            { name: "Programs", key: "programs", items: programsLinks },
-            { name: "Team", key: "team", items: teamLinks },
-            { name: "Partners", key: "partners", items: partnerLinks },
-          ].map((group) => (
+          {[{ name: "Partners", key: "partners", items: partnerLinks }].map((group) => (
             <div key={group.key} className="mt-2">
               <button
                 type="button"

@@ -1,8 +1,27 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Montserrat:wght@700;800;900&family=Yellowtail&display=swap");
 
 /* Smooth scrolling for all in-page anchor navigation */
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  -ms-overflow-style: none; /* IE and old Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+body {
+  overflow-x: hidden;
+  -ms-overflow-style: none; /* IE and old Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+#root {
+  overflow-x: hidden;
 }
 
 /* Small helper animations used by hero content */

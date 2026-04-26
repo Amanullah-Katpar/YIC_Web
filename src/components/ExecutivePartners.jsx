@@ -13,7 +13,7 @@ function ExecutivePartners() {
   ];
 
   return (
-    <section id="executive-partners" className="bg-green-50 px-6 py-20 md:px-8">
+    <section id="executive-partners" className="mt-4 bg-green-50 px-6 py-20 md:mt-6 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center gap-4">
           <h2 className="scroll-animate text-4xl font-extrabold text-emerald-900">Executive Partners</h2>

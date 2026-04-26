@@ -1,19 +1,15 @@
 import { lazy, Suspense, useEffect } from "react";
 const Navbar = lazy(() => import("./components/Navbar"));
 const Hero = lazy(() => import("./components/Hero"));
-// import About from "./components/About";
+const About = lazy(() => import("./components/About"));
+const SectionThree = lazy(() => import("./components/SectionThree"));
 const Events = lazy(() => import("./components/Events"));
-const Projects = lazy(() => import("./components/Projects"));
-const Competition = lazy(() => import("./components/Competition"));
-const Categories = lazy(() => import("./components/Categories"));
 const CoreTeam = lazy(() => import("./components/CoreTeam"));
-const OperationalTeam = lazy(() => import("./components/OperationalTeam"));
-const Developers = lazy(() => import("./components/Developers"));
 const ExecutivePartners = lazy(() => import("./components/ExecutivePartners"));
 const SupportingPartners = lazy(() => import("./components/SupportingPartners"));
-const TechnicalPartners = lazy(() => import("./components/TechnicalPartners"));
 const PlatinumSponsor = lazy(() => import("./components/PlatinumSponsor"));
 const PartnerUniversities = lazy(() => import("./components/PartnerUniversities"));
+const SuccessStories = lazy(() => import("./components/SuccessStories"));
 const Footer = lazy(() => import("./components/Footer"));
 
 function PageLoader() {
@@ -50,6 +46,15 @@ function App() {
     function observeSections() {
       const sections = document.querySelectorAll("section[id]");
       sections.forEach((section) => {
+        // Auto-attach reveal class to common text elements once per section.
+        if (!section.dataset.revealPrepared) {
+          const textElements = section.querySelectorAll("h1, h2, h3, p");
+          textElements.forEach((element) => {
+            element.classList.add("scroll-animate");
+          });
+          section.dataset.revealPrepared = "true";
+        }
+
         if (!section.dataset.observed) {
           observer.observe(section);
           section.dataset.observed = "true";
@@ -82,19 +87,15 @@ function App() {
       <main>
         <Suspense fallback={<PageLoader />}>
           <Hero />
-          {/* <About /> */}
-          <Events />
-          <Projects />
-          <Competition />
-          <Categories />
+          <About />
+          <SectionThree />
           <CoreTeam />
-          <OperationalTeam />
-          <Developers />
           <ExecutivePartners />
-          <SupportingPartners />
-          <TechnicalPartners />
-          <PlatinumSponsor />
           <PartnerUniversities />
+          <Events />
+          <SupportingPartners />
+          <PlatinumSponsor />
+          <SuccessStories />
         </Suspense>
       </main>
       <Suspense fallback={<PageLoader />}>

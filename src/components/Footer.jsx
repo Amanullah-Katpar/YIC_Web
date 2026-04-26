@@ -21,10 +21,10 @@ function Footer() {
           <nav className="md:justify-self-center">
             <h4 className="text-sm font-semibold uppercase tracking-wider text-green-200">Quick Links</h4>
             <div className="mt-3 space-y-2 text-sm md:text-base">
-              <a href="#about" className="block text-green-100 transition-all duration-300 hover:translate-x-1 hover:text-white">Home</a>
+              <a href="#home" className="block text-green-100 transition-all duration-300 hover:translate-x-1 hover:text-white">Home</a>
               <a href="#events" className="block text-green-100 transition-all duration-300 hover:translate-x-1 hover:text-white">Events</a>
               <a href="#projects" className="block text-green-100 transition-all duration-300 hover:translate-x-1 hover:text-white">Projects</a>
-              <a href="#about" className="block text-green-100 transition-all duration-300 hover:translate-x-1 hover:text-white">About</a>
+              <a href="#about-us" className="block text-green-100 transition-all duration-300 hover:translate-x-1 hover:text-white">About</a>
               <a href="#partner-universities" className="block text-green-100 transition-all duration-300 hover:translate-x-1 hover:text-white">Contact</a>
             </div>
           </nav>
