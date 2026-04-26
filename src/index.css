@@ -66,6 +66,17 @@ section.section-visible .scroll-animate {
   transform: translateY(0);
 }
 
+/* Force-hide About wave line on mobile/tablet */
+.about-wave-line {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .about-wave-line {
+    display: block !important;
+  }
+}
+
 
 
 

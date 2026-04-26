@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Herotwo from "../Assets/Herotwo.png";
 import YICLogo from "../Assets/YIC_logo.png";
 
@@ -9,6 +10,18 @@ const aboutSteps = [
 ];
 
 function About() {
+  const [isMobileView, setIsMobileView] = useState(false);
+
+  useEffect(() => {
+    function onResize() {
+      setIsMobileView(window.innerWidth < 1024);
+    }
+
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   return (
     <section id="about-us" className="overflow-hidden bg-white px-6 pb-16 pt-10 md:px-8 md:pb-20 md:pt-12">
       <div className="mx-auto max-w-7xl">
@@ -34,20 +47,22 @@ function About() {
         </div>
 
         <div className="relative mt-6 pb-4 md:mt-8">
-          <svg
-            className="pointer-events-none absolute left-0 top-12 h-28 w-full md:top-14 md:h-32"
-            viewBox="0 0 1200 180"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M0,30 C120,150 290,168 520,90 C710,20 900,30 1080,78 C1145,98 1175,112 1200,128"
-              fill="none"
-              stroke="#d9c700"
-              strokeWidth="6"
-              strokeLinecap="round"
-            />
-          </svg>
+          {!isMobileView && (
+            <svg
+              className="about-wave-line pointer-events-none absolute left-0 top-12 h-28 w-full lg:h-32"
+              viewBox="0 0 1200 180"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M0,30 C120,150 290,168 520,90 C710,20 900,30 1080,78 C1145,98 1175,112 1200,128"
+                fill="none"
+                stroke="#d9c700"
+                strokeWidth="6"
+                strokeLinecap="round"
+              />
+            </svg>
+          )}
 
           <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4">
             {aboutSteps.map((step) => (
