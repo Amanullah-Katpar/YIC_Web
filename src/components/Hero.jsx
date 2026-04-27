@@ -56,7 +56,7 @@ function Hero() {
 
             <button
               type="button"
-              className="mt-8 cursor-pointer rounded-full bg-[#FFD700] px-6 py-3 font-['Montserrat'] text-xl font-extrabold text-black transition-all duration-300 hover:scale-105 hover:bg-yellow-500 sm:text-2xl"
+              className="mt-8 cursor-pointer rounded-full bg-[#FFD700] px-6 py-3 font-['Montserrat'] text-xl font-semibold text-black transition-all duration-300 hover:scale-105 hover:bg-yellow-500 sm:text-2xl"
             >
               APPLY NOW
             </button>
