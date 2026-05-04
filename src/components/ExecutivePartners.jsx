@@ -1,15 +1,15 @@
 import Agri from "../Assets/ExecutivePartners/Agri.jpeg";
-import Calcix from "../Assets/ExecutivePartners/Calcix.jpeg";
+import GiftCaro from "../Assets/ExecutivePartners/Calcix.jpeg";
 import HerSahulat from "../Assets/ExecutivePartners/herSahulat.jpeg";
-import GiftCaro from "../Assets/ExecutivePartners/giftCaro.jpeg";
+import Calcix from "../Assets/ExecutivePartners/giftCaro.jpeg";
 
 function ExecutivePartners() {
   // Simple partner data so beginners can edit names/designations quickly.
   const partners = [
-    { name: "Agri-Revolution", designation: "Strategic Innovation Partner", image: Agri },
-    { name: "Calcix International", designation: "Technology & Growth Partner", image: Calcix },
-    { name: "HerSahulat", designation: "Inclusion & Community Partner", image: HerSahulat },
-    { name: "Gift Caro", designation: "Program Support Partner", image: GiftCaro },
+    { name: "Calcix", designation: "Strategic Innovation Partner", image: Calcix },
+    { name: "Agri", designation: "Program Support Partner", image: Agri },
+    { name: "Hersahulat", designation: "Inclusion & Community Partner", image: HerSahulat },
+    { name: "Giftcaro", designation: "Technology & Growth Partner", image: GiftCaro },
   ];
 
   return (

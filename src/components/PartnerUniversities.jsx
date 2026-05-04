@@ -4,8 +4,6 @@ import IbaCed from "../Assets/Universities/IbaCed.jpeg";
 import SirSyedUni from "../Assets/Universities/SirSyedUni.jpeg";
 import SohailUni from "../Assets/Universities/SohailUni.jpeg";
 import ORIC from "../Assets/Universities/ORIC.jpeg";
-import Hamdard from "../Assets/Universities/Hamdard.jpeg";
-import BaqaiMedical from "../Assets/Universities/baqaiMedical.jpeg";
 
 function LogoMarquee({ logos }) {
   // Duplicate logos once for seamless infinite loop.
@@ -56,12 +54,12 @@ function LogoMarquee({ logos }) {
         {loopLogos.map((logo, index) => (
           <div
             key={`${logo.name}-${index}`}
-            className="flex h-[70px] w-[150px] shrink-0 items-center justify-center"
+            className="flex h-17.5 w-37.5 shrink-0 items-center justify-center"
           >
             <img
               src={logo.src}
               alt={`${logo.name} logo`}
-              className="h-[70px] w-auto rounded-md object-contain transition-transform duration-300 hover:scale-105"
+              className="h-17.5 w-auto rounded-md object-contain transition-transform duration-300 hover:scale-105"
             />
           </div>
         ))}
@@ -77,8 +75,6 @@ function PartnerUniversities() {
     { name: "Sir Syed University", src: SirSyedUni },
     { name: "Sohail University", src: SohailUni },
     { name: "ORIC", src: ORIC },
-    { name: "Hamdard University", src: Hamdard },
-    { name: "Baqai Medical University", src: BaqaiMedical },
   ];
 
   return (
@@ -86,7 +82,7 @@ function PartnerUniversities() {
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center gap-4">
           <h2 className="scroll-animate text-4xl font-extrabold text-emerald-900">Partner Universities</h2>
-          <div className="hidden h-[2px] flex-1 bg-green-700 md:block" />
+          <div className="hidden h-0.5 flex-1 bg-green-700 md:block" />
         </div>
         <p className="scroll-animate mt-3 max-w-2xl text-lg text-emerald-700">
           Partner institutions powering innovation and student-led impact.

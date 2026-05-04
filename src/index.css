@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Goldman:wght@400;700&family=Montserrat:wght@700;800;900&family=Yellowtail&display=swap");
 
 :root {
   --hero-heading-font: "Montserrat", ui-sans-serif, system-ui, sans-serif;
@@ -10,15 +9,25 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   -ms-overflow-style: none; /* IE and old Edge */
-  scrollbar-width: none; /* Firefox */
+}
+
+@supports (scrollbar-width: auto) {
+  html {
+    scrollbar-width: none; /* Firefox */
+  }
 }
 
 body {
   overflow-x: hidden;
   -ms-overflow-style: none; /* IE and old Edge */
-  scrollbar-width: none; /* Firefox */
   font-family: var(--hero-heading-font);
   font-weight: 600;
+}
+
+@supports (scrollbar-width: auto) {
+  body {
+    scrollbar-width: none; /* Firefox */
+  }
 }
 
 h1,

@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
 // Auto-load all past event images from the folder.
-const pastEventImageModules = import.meta.glob("../Assets/PastEventsHighlights/*.{jpg,jpeg,png,webp}", {
+const pastEventImageModules = import.meta.glob("../Assets/PastEventHighlights/*.{jpg,jpeg,png,webp}", {
   eager: true,
 });
 
 function Events() {
-  const images = Object.values(pastEventImageModules).map((module) => module.default);
+const images = Object.values(pastEventImageModules)
+  .map((module) => module.default)
+  .filter(Boolean);
   const loopImages = [...images, ...images];
 
   const sectionRef = useRef(null);
@@ -110,30 +112,36 @@ function Events() {
 
         {/* Slow marquee: auto-scroll, pause on hover, drag to move manually */}
         <div className="mt-8 overflow-hidden rounded-2xl border border-green-200 bg-white/80 px-4 py-6">
-          <div
-            ref={sliderRef}
-            className={`no-scrollbar overflow-x-auto ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
-            onMouseLeave={stopDragging}
-            onMouseDown={onMouseDown}
-            onMouseMove={onMouseMove}
-            onMouseUp={stopDragging}
-          >
-            <div className="flex w-max gap-6 select-none">
-              {loopImages.map((image, index) => (
-                <div
-                  key={`${index}-${image}`}
-                  className="h-56 w-[86vw] overflow-hidden rounded-2xl border border-green-200 bg-white shadow-sm sm:w-[46vw] lg:w-[31vw]"
-                >
-                  <img
-                    src={image}
-                    alt={`Past Event Highlight ${index % images.length + 1}`}
-                    className="h-full w-full object-cover"
-                    draggable="false"
-                  />
-                </div>
-              ))}
+          {images.length === 0 ? (
+            <div className="flex min-h-[220px] items-center justify-center text-emerald-700">
+              No event highlight images are available yet.
             </div>
-          </div>
+          ) : (
+            <div
+              ref={sliderRef}
+              className={`no-scrollbar overflow-x-auto ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
+              onMouseLeave={stopDragging}
+              onMouseDown={onMouseDown}
+              onMouseMove={onMouseMove}
+              onMouseUp={stopDragging}
+            >
+              <div className="flex w-max gap-6 select-none">
+                {loopImages.map((image, index) => (
+                  <div
+                    key={`${index}-${image}`}
+                    className="h-56 w-[86vw] overflow-hidden rounded-2xl border border-green-200 bg-white shadow-sm sm:w-[46vw] lg:w-[31vw]"
+                  >
+                    <img
+                      src={image}
+                      alt={`Past Event Highlight ${index % images.length + 1}`}
+                      className="h-full w-full object-cover"
+                      draggable="false"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 

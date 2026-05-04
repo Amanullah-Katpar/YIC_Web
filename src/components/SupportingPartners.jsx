@@ -5,9 +5,9 @@ import PMYP from "../Assets/TechnicalPartners/Pmyp.jpeg";
 function SupportingPartners() {
   // Placeholder partner names and roles for now.
   const partners = [
-    { name: "PM Youth Initiative", designation: "National Collaboration Partner", image: PMYP },
-    { name: "PMNYC", designation: "Youth Engagement Partner", image: PMNYC },
-    { name: "PMYDC", designation: "Program Outreach Partner", image: PMYDC },
+    { name: "Prime Minister's Youth Programme", designation: "National Collaboration Partner", image: PMYP },
+    { name: "Prime Minister's National Youth Council", designation: "Youth Engagement Partner", image: PMNYC },
+    { name: "Prime Minister's Youth Development Center", designation: "Program Outreach Partner", image: PMYDC },
   ];
 
   return (
